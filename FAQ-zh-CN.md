@@ -47,4 +47,3 @@ GrayCode 会根据工具风险、工作区边界和你的确认策略决定是�
 4. 错误是否只出现在超长上下文、图片或特定工具请求中。
 
 仍无法解决时，请在 [GitHub Issues](https://github.com/Komeiji-Shiki/Gray-Code/issues) 提交可复现步骤、错误信息和必要的环境信息；请勿附上 API 密钥或其他敏感数据。
-

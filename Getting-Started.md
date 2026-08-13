@@ -53,7 +53,7 @@ File tools normally open a native VS Code diff. Accept or reject changes from th
 
 - Accept current block: `Ctrl+Shift+Y` (`Cmd+Shift+Y` on macOS)
 - Reject current block: `Ctrl+Shift+N` (`Cmd+Shift+N` on macOS)
-- Next / previous block: `Alt+]` / `Alt+[` 
+- Navigate to the next / previous block with `Alt+]` / `Alt+[`.
 - Command Palette: `GrayCode: Accept All Changes` / `GrayCode: Reject All Changes`
 
 Control which sensitive tools require confirmation under **Settings → Auto Execute**.

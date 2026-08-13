@@ -47,4 +47,3 @@ Verify, in order:
 4. Whether the error occurs only with long contexts, images, or a particular tool request.
 
 If the issue persists, open a [GitHub issue](https://github.com/Komeiji-Shiki/Gray-Code/issues) with reproduction steps, the error message, and relevant environment details. Never include API keys or other secrets.
-
