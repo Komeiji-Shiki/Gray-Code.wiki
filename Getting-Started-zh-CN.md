@@ -1,65 +1,30 @@
-# 快速开始
+# 快速开始：Windows 桌面版
 
 [English](Getting-Started) · [返回首页](Home)
 
-## 环境要求
+## 下载安装
 
-- VS Code `^1.84.0` 或更高版本
-- 一个受支持模型渠道的 API 地址与凭据
+从 [2.0.0-pre.3 Release](https://github.com/Komeiji-Shiki/Gray-Code/releases/tag/v2.0.0-pre.3) 选择 Windows x64 安装版或便携 ZIP。安装版运行 GrayCode-win-x64-Setup.exe；便携版完整解压后运行 GrayCode-win32-x64 文件夹里的 GrayCode.exe。请保留整个文件夹，更新便携版时保留其中的 portable-data。下载页同时提供 SHA256SUMS.txt 校验值。
 
-## 安装
+桌面版无需 VS Code。当前未发布经验证的 Linux 或 macOS 桌面包；旧扩展见[历史说明](VS-Code-1.x-Legacy)。
 
-推荐在 [VS Code 插件市场](https://marketplace.visualstudio.com/items?itemName=Komeiji-Shiki.graycode) 搜索 **Gray Code** 并安装。
+## 配置首个模型
 
-也可以从 [GitHub Releases](https://github.com/Komeiji-Shiki/Gray-Code/releases) 下载 `graycode-*.vsix`，在 VS Code 命令面板执行 `Extensions: Install from VSIX...` 后选择文件。
+1. 打开左侧底部的「设置」，在「渠道」中新建渠道。
+2. 按服务提供方选择 Gemini、OpenAI Compatible、OpenAI Responses 或 Anthropic，填写其 API 地址、密钥和模型名称。
+3. 保存设置，回到聊天页，在输入框下方选择渠道、模型及提示词预设。
+4. 输入问题并发送。密钥属于所选模型服务，不等于机器人会话中的「账号授权」。
 
-## 打开 GrayCode
+如果模型没有回复，先检查地址、密钥、模型 ID 和网络，再看错误详情。不同渠道的工具格式与计数方式见[模型与渠道](Models-and-Channels-zh-CN)。
 
-点击 VS Code 活动栏中的 Gray Code 图标。也可以打开命令面板，执行 `GrayCode: 打开聊天面板`。
+## 对话与代码模式
 
-## 配置首个渠道
+左上角切换「对话」「代码」「角色」。切换模式会保留当前会话；点击「新对话」才会创建新会话。普通对话会自动获得自己的专用工作区，不会沿用先前在代码模式选择的项目目录。
 
-1. 打开聊天面板右上角的设置。
-2. 进入 **渠道**，选择 **新建渠道**。
-3. 选择 Gemini、OpenAI Compatible、OpenAI Responses 或 Anthropic。
-4. 填写 API URL 与 API Key，添加或从服务端拉取模型列表。
-5. 保存后回到聊天页，在输入框底部选择渠道和模型。
+编辑实际项目时切到「代码」，从顶部工作区选择器添加或选择项目文件夹，然后在该项目下创建对话。右侧工作台提供文件、编辑器、终端、Git、差异与浏览器。项目和对话的菜单可以打开系统资源管理器；文件树菜单可以定位文件。侧边栏可拖动排序，仅改变显示位置。
 
-如果不确定渠道类型，请阅读[模型与渠道](Models-and-Channels-zh-CN)。不要把 API Key 写进工作区文件、对话正文或 Issue。
+输入区可添加文件、图片和其他附件；能否发送或解释某种格式取决于当前模型渠道。文件修改后在差异视图检查结果，再决定是否接受。
 
-## 选择 Prompt 模式
+## 安装版、便携版与更新
 
-- **Code**：日常编码、修改文件、运行测试。
-- **Design**：分析需求、约束、接口和方案，适合先设计后实现。
-- **Plan**：把已确认方案拆成步骤和 TODO。
-- **Ask**：解释、问答和只读分析，默认尽量不修改文件。
-- **Review**：审查代码或 Git 改动，输出结构化发现。
-
-模式可以在 **设置 → 提示词** 中复制、修改或新增。
-
-## 发起第一个任务
-
-从具体目标开始，并告诉 AI 你希望它先分析还是直接修改。例如：
-
-> 阅读项目结构，解释入口、核心模块和测试布局，先不要修改文件。
-
-> 定位这个异常。先搜索相关代码并给出证据，确认方案后再修复并运行测试。
-
-你可以把文件、目录、选中代码、图片、PDF 或其他附件拖入输入框，明确本轮重点上下文。
-
-## 审阅文件改动
-
-文件修改通常会打开 VS Code Diff。你可以在编辑器标题区接受或拒绝，也可以使用：
-
-- 接受当前块：`Ctrl+Shift+Y`（macOS：`Cmd+Shift+Y`）
-- 拒绝当前块：`Ctrl+Shift+N`（macOS：`Cmd+Shift+N`）
-- 下一块 / 上一块：`Alt+]` / `Alt+[`
-- 命令面板：`GrayCode: Accept All Changes` / `GrayCode: Reject All Changes`
-
-敏感工具是否需要确认，可在 **设置 → 自动执行** 中调整。
-
-## 更新
-
-GrayCode 可以自动检查 GitHub Releases。也可以在 **设置 → 通用 → 自动更新** 中手动检查或一键更新。若使用 VSIX，可从 Releases 下载新版本后再次执行 `Extensions: Install from VSIX...`。
-
-下一步：浏览[功能概览](Features-zh-CN)或[工具与工作流](Tools-and-Workflows-zh-CN)。
+安装版可在设置中的更新入口检查更新；离线更新文件须与对应的更新清单配套。便携版更新时先完全退出程序，把新版程序文件复制到原目录，并保留 portable-data。项目文件、聊天记录和账号授权要跨电脑迁移时，还需分别备份本机任务数据，详见[设置、存储与同步](Settings-Storage-and-Sync-zh-CN)。

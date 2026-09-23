@@ -1,65 +1,30 @@
-# Getting Started
+# Getting Started: Windows Desktop
 
 [简体中文](Getting-Started-zh-CN) · [Home](Home)
 
-## Requirements
-
-- VS Code `^1.84.0` or newer
-- An API endpoint and credentials for a supported model provider
-
 ## Install
 
-Install **Gray Code** from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=Komeiji-Shiki.graycode).
+Download GrayCode 2.0.0-pre.3 from [Releases](https://github.com/Komeiji-Shiki/Gray-Code/releases/tag/v2.0.0-pre.3). For Windows x64, run GrayCode-win-x64-Setup.exe or extract the entire portable ZIP and launch GrayCode.exe inside GrayCode-win32-x64. Keep the portable directory intact. The release includes SHA256SUMS.txt for checking downloads.
 
-Alternatively, download `graycode-*.vsix` from [GitHub Releases](https://github.com/Komeiji-Shiki/Gray-Code/releases), open the VS Code Command Palette, and run `Extensions: Install from VSIX...`.
+The desktop application does not require VS Code. Linux and macOS desktop packages have not been released and verified. For the older extension, see the [1.x legacy page](VS-Code-1.x-Legacy).
 
-## Open GrayCode
+## Connect a model
 
-Select the Gray Code icon in the VS Code Activity Bar, or run `GrayCode: Open Chat Panel` from the Command Palette.
+1. Open Settings at the bottom of the left sidebar and create a channel.
+2. Choose Gemini, OpenAI Compatible, OpenAI Responses, or Anthropic according to the API you actually use.
+3. Enter the provider's URL, API key, and model ID; save your settings.
+4. On the chat screen, select a channel, model, and prompt preset below the input, then send a message.
 
-## Configure your first channel
+The model API key is a provider credential. It is separate from Account and Authorization, which controls Web and bot users. [Models and Channels](Models-and-Channels) explains provider options and troubleshooting.
 
-1. Open Settings from the upper-right corner of the chat panel.
-2. Go to **Channels** and create a channel.
-3. Choose Gemini, OpenAI Compatible, OpenAI Responses, or Anthropic.
-4. Enter the API URL and API key, then add models manually or fetch the model list.
-5. Save, return to chat, and select the channel and model below the input box.
+## Conversations and projects
 
-See [Models and Channels](Models-and-Channels) if you are unsure which type to choose. Never place API keys in workspace files, chat content, or Issues.
+The top-left menu switches between Chat, Code, and Character. Switching modes keeps the current conversation; New Conversation creates a new one. A new ordinary chat gets its own workspace rather than inheriting the last Code project's directory.
 
-## Choose a prompt mode
+To edit an existing project, switch to Code, select or add its folder in the workspace selector, and create a conversation under that project. The workbench offers files, editor, terminal, Git, diff, and browser panels. Project and file menus include Windows File Explorer actions. You can drag sidebar items to change their display order without changing project membership.
 
-- **Code** for everyday coding, file changes, and tests.
-- **Design** for requirements, constraints, interfaces, and solution design.
-- **Plan** for turning an approved solution into steps and TODOs.
-- **Ask** for explanations and read-only analysis.
-- **Review** for structured reviews of code or Git changes.
+Attach relevant files or images to a message when needed. Review file changes in the diff panel before accepting them.
 
-Modes can be copied, edited, or added under **Settings → Prompts**.
+## Updates and moving computers
 
-## Start a task
-
-State a concrete goal and whether you want analysis before changes. For example:
-
-> Read the repository structure and explain the entry points, core modules, and tests. Do not modify files yet.
-
-> Investigate this bug. Search the relevant code and show the evidence before fixing it and running tests.
-
-Drop files, folders, selected code, images, PDFs, or other attachments into the input box to define the task's focus.
-
-## Review file changes
-
-File tools normally open a native VS Code diff. Accept or reject changes from the editor title area, or use:
-
-- Accept current block: `Ctrl+Shift+Y` (`Cmd+Shift+Y` on macOS)
-- Reject current block: `Ctrl+Shift+N` (`Cmd+Shift+N` on macOS)
-- Navigate to the next / previous block with `Alt+]` / `Alt+[`.
-- Command Palette: `GrayCode: Accept All Changes` / `GrayCode: Reject All Changes`
-
-Control which sensitive tools require confirmation under **Settings → Auto Execute**.
-
-## Update
-
-GrayCode can check GitHub Releases automatically. You can also check or update manually under **Settings → General → Automatic Updates**. For VSIX installations, download the new file from Releases and run `Extensions: Install from VSIX...` again.
-
-Next: explore the [Feature Overview](Features) or [Tools and Workflows](Tools-and-Workflows).
+The installed edition offers update controls in Settings. Offline updates need the matching package and update manifest. For a portable update, save your work, fully exit the app, replace program files, and keep portable-data. Moving local conversations or project sources to another computer requires separate backups; see [Settings, Storage, and Sync](Settings-Storage-and-Sync).

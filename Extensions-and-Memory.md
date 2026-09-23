@@ -1,59 +1,15 @@
-# MCP, Skills, Sub-Agents, and Persistent Memory
+# Extensions and Long-Term Memory
 
 [简体中文](Extensions-and-Memory-zh-CN) · [Home](Home)
 
-## MCP
+## External capabilities
 
-GrayCode supports the Model Context Protocol over:
+Configure MCP servers in Settings to use tools supplied by trusted local commands or network services. Skills are instructions loaded when needed, so they need not be repeated in every prompt. Sub-Agents have their own prompts and tool limits and suit independent tasks; background results return to the main conversation. Development settings also allow ACP coding agents. Saving an agent profile does not start that external program.
 
-- **stdio** with a local command, arguments, and environment variables.
-- **SSE** with a URL and request headers.
-- **Streamable HTTP** with an HTTP URL and request headers.
+## Memory and imported libraries
 
-Once connected, server tools are offered alongside built-in tools. Connect only trusted servers and review commands, environment variables, and headers for sensitive data. If a model rejects a server's JSON Schema, try schema cleanup.
+Long-term memory can retain conventions and knowledge in global or workspace scopes. Imported libraries preserve their sources and original files. Review imported content and control recall in the library view. Unreviewed imports do not enable automatic recall by default.
 
-## Skills
+For the portable edition, only imported memory libraries explicitly placed in portable-data/memory-storage synchronize between machines. At startup GrayCode merges the library with local records; changes, deletions, and recall settings are written back to the portable copy. Ordinary local memory, chats, project files, and bot authorization do not move merely because the program folder is copied.
 
-A Skill is an on-demand knowledge module for content such as:
-
-- Project conventions and commit rules
-- Framework or domain knowledge
-- Troubleshooting playbooks
-- Specialized tool and workflow instructions
-
-The model sees a summary of available Skills and loads full content through `read_skill` only when needed. This avoids permanently injecting every knowledge module into the system prompt.
-
-## Sub-Agents
-
-A Sub-Agent is a specialized agent with its own prompt and allowed tool set. Typical roles include test analysis, documentation, security review, and frontend visual inspection.
-
-Key capabilities:
-
-- Foreground or background execution; foreground work can continue in the background when the user resumes chatting.
-- Nested delegation within configured depth and permission limits.
-- Mailbox communication between agents and the main conversation.
-- Continuation of completed runs through `continueFromRunId`.
-- Configurable iteration, runtime, queue timeout, and model synchronization policies.
-
-SubAgent Monitor provides multiple run tabs, live output, pause/resume/exit controls, read-only history, and loading of earlier messages. Background results return as compact cards in the main chat with a link to the full run.
-
-Avoid splitting tightly coupled steps that require shared immediate state. Delegate independent tasks with clear output boundaries.
-
-## OptMem persistent memory
-
-OptMem retains project conventions, user preferences, knowledge, and decisions across conversations without an external memory service.
-
-- **Global memory** is shared by every workspace.
-- **Workspace memory** belongs only to the current workspace.
-
-`memory_wake` and `memory_recall` cover both scopes. Older entries are compressed into tree summaries to save tokens, and `memory_zoom` expands those summaries. Other common tools include:
-
-- `memory_note` to record durable information.
-- `memory_recall` to search memory with regular expressions.
-- `memory_compress` to merge or compress summaries.
-- `memory_forget` to remove summaries or raw entries.
-- `memory_config` to inspect and adjust runtime limits.
-
-Under **Settings → Memory**, you can inspect, edit, add, and batch-delete raw entries and tune wake lines, entry length, and pagination. Sub-Agents do not use memory tools by default, preventing duplicate or incorrect long-term writes.
-
-Store only durable information that will matter later. Temporary task state belongs in TODO, Plan, or Progress rather than persistent memory.
+[Settings, Storage, and Sync](Settings-Storage-and-Sync) explains backup and migration boundaries. Avoid storing API keys, tokens, or other credentials as memories.

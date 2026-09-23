@@ -1,38 +1,33 @@
-# GrayCode Wiki
+# GrayCode 桌面版使用手册
 
-欢迎来到 GrayCode 用户手册。这里收录安装、配置、工具、上下文、扩展能力和数据管理说明；开发与贡献文档保留在主仓库的 [`CONTRIBUTING.md`](https://github.com/Komeiji-Shiki/Gray-Code/blob/main/CONTRIBUTING.md)。
+GrayCode 2.0.0-pre.3 是面向 Windows x64 的独立桌面 AI 工作台。它可以对话、编辑项目文件、使用终端与 Git、审阅差异、连接模型与 MCP 工具，并管理长期记忆和自动任务。安装版和便携版从 [GitHub Releases](https://github.com/Komeiji-Shiki/Gray-Code/releases/tag/v2.0.0-pre.3) 下载。版本号保留 pre.3 命名，本次 GitHub Release 按普通版本发布。
 
-Welcome to the GrayCode user guide. This Wiki covers installation, configuration, tools, context, extensions, and data management. Development and contribution guidance remains versioned in the main repository's [`CONTRIBUTING.md`](https://github.com/Komeiji-Shiki/Gray-Code/blob/main/CONTRIBUTING.md).
+本 Wiki 以 2.0 桌面版为准；Web 入口和机器人功能由同一平台服务提供。当前公开验证和发行的桌面平台是 Windows x64。旧的 1.x VS Code 扩展仍可从[历史说明](VS-Code-1.x-Legacy)了解，桌面版不需要先安装 VS Code。
 
 ## 简体中文
 
-| 页面 | 内容 |
+| 页面 | 从哪里开始 |
 | --- | --- |
-| [快速开始](Getting-Started-zh-CN) | 安装、配置首个渠道、选择模式、确认 Diff 与更新 |
-| [功能概览](Features-zh-CN) | 核心能力、对话体验、分支、存档点与统计 |
-| [模型与渠道](Models-and-Channels-zh-CN) | 渠道类型、工具模式、思考配置与 Token 计数 |
-| [工具与工作流](Tools-and-Workflows-zh-CN) | 内置工具、自动执行、Diff 与工程工作流 |
-| [上下文与提示词](Context-and-Prompts-zh-CN) | Prompt 模式、模板、动态上下文与变量 |
-| [MCP、Skills、Sub-Agents 与记忆](Extensions-and-Memory-zh-CN) | 扩展能力和本地永久记忆 |
-| [设置、存储与同步](Settings-Storage-and-Sync-zh-CN) | 设置索引、存档点、迁移、导入导出与同步 |
-| [常见问题](FAQ-zh-CN) | 常见使用问题与排查建议 |
+| [快速开始](Getting-Started-zh-CN) | 下载、安装、便携版、模型渠道、第一次对话 |
+| [功能概览](Features-zh-CN) | 模式、项目、侧边栏、工作台和自动任务 |
+| [模型与渠道](Models-and-Channels-zh-CN) | API、模型、工具调用和计数设置 |
+| [工具与工作流](Tools-and-Workflows-zh-CN) | 文件、终端、Git、差异、电脑与浏览器 |
+| [上下文与提示词](Context-and-Prompts-zh-CN) | 预设、动态上下文、历史和总结 |
+| [扩展能力与记忆](Extensions-and-Memory-zh-CN) | MCP、Skills、代理和导入记忆 |
+| [设置、存储与同步](Settings-Storage-and-Sync-zh-CN) | 便携配置、备份、迁移与更新 |
+| [常见问题](FAQ-zh-CN) | 换电脑、授权、工作区和故障排查 |
 
 ## English
 
-| Page | Covers |
+| Page | Start here |
 | --- | --- |
-| [Getting Started](Getting-Started) | Installation, first channel, modes, diff confirmation, and updates |
-| [Feature Overview](Features) | Core capabilities, conversation UX, branches, checkpoints, and statistics |
-| [Models and Channels](Models-and-Channels) | Provider types, tool modes, reasoning, and token counting |
-| [Tools and Workflows](Tools-and-Workflows) | Built-in tools, auto-execution, diffs, and engineering workflows |
-| [Context and Prompts](Context-and-Prompts) | Prompt modes, templates, dynamic context, and variables |
-| [MCP, Skills, Sub-Agents, and Memory](Extensions-and-Memory) | Extensibility and local persistent memory |
-| [Settings, Storage, and Sync](Settings-Storage-and-Sync) | Settings index, checkpoints, migration, import/export, and sync |
-| [FAQ](FAQ) | Common questions and troubleshooting |
+| [Getting Started](Getting-Started) | Install, portable edition, channels, first conversation |
+| [Features](Features) | Modes, projects, sidebar, workbench, automation |
+| [Models and Channels](Models-and-Channels) | API providers, models, tools, token settings |
+| [Tools and Workflows](Tools-and-Workflows) | Files, terminal, Git, diffs, computer, browser |
+| [Context and Prompts](Context-and-Prompts) | Presets, dynamic context, history, summaries |
+| [Extensions and Memory](Extensions-and-Memory) | MCP, Skills, agents, imported memories |
+| [Settings, Storage, and Sync](Settings-Storage-and-Sync) | Portable settings, backups, migration, updates |
+| [FAQ](FAQ) | Moving computers, authorization, workspaces, troubleshooting |
 
-## Useful links
-
-- [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=Komeiji-Shiki.graycode)
-- [Releases](https://github.com/Komeiji-Shiki/Gray-Code/releases)
-- [Changelog](https://github.com/Komeiji-Shiki/Gray-Code/blob/main/CHANGELOG.md)
-- [Issues](https://github.com/Komeiji-Shiki/Gray-Code/issues)
+[源码与开发说明](https://github.com/Komeiji-Shiki/Gray-Code) · [版本变更](https://github.com/Komeiji-Shiki/Gray-Code/blob/main/CHANGELOG.md) · [问题反馈](https://github.com/Komeiji-Shiki/Gray-Code/issues)

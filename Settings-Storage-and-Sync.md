@@ -2,65 +2,22 @@
 
 [简体中文](Settings-Storage-and-Sync-zh-CN) · [Home](Home)
 
-The Settings header includes keyword search for filtering and jumping to individual settings.
+## Where data lives
 
-## Settings index
+On Windows, default task data is in %APPDATA%\GrayCode\platform-data. It includes conversation history, workspace bindings, runs, checkpoints, and ordinary memory. Project source files remain in their own directories. The --data option selects a separate task-data directory for development or controlled migration. A full backup needs the relevant task data and project directories.
 
-| Section | Purpose |
-| --- | --- |
-| Channels | Models, APIs, tool mode, retries, and custom request fields |
-| Tools | Tool availability, options, and per-turn call limits |
-| Auto Execute | Which tools run directly or require confirmation |
-| MCP | Add and manage MCP servers |
-| Checkpoints | Automatic checkpoints, exclusions, preview, and cleanup |
-| Summarization | Automatic thresholds, model, and prompt |
-| Image Generation / Dependencies | Image services and optional tool dependencies |
-| Context | File tree, tabs, diagnostics, and pinned files |
-| Prompts | Modes, templates, prompt entries, variables, and tool policy |
-| Token Counting | Counting method per channel |
-| Sub-Agents | Specialized agents, tools, runtime, and model policy |
-| Sound / Appearance | Sounds, language, animation, TPS, and streaming effects |
-| Usage | Tokens, estimated cost, and IDE activity time |
-| Memory | OptMem prompt, raw entries, and runtime limits |
-| General | Proxy, updates, storage path, and settings transfer |
+The installed edition uses local task data. The portable edition adds portable-data beside the program. Its settings.enc and profile.key together carry encrypted configuration, including channels, prompts, MCP, user Skills, and appearance. Keep both files together. Possession of both the encrypted settings and the key may allow decryption, so protect the portable drive.
 
-## VS Code Settings Sync
+Imported memory libraries explicitly placed in portable-data/memory-storage can travel with it. Ordinary memory, chats, checkpoints, source projects, and bot account authorization remain local. An archive containing original library files without the memory body is not a complete portable library.
 
-Most options live under the `graycode.*` namespace and can follow VS Code Settings Sync, including tool toggles, auto-execution policies, prompts, UI preferences, token counting, and image tools.
+## Updates and migration
 
-The following machine-specific settings are not synchronized:
+Use the installed edition's update controls. Offline updates need the matching full package and manifest. For portable updates, save work, fully exit GrayCode, replace program files, and preserve portable-data. Public release ZIPs should contain application files rather than personal settings.
 
-- `graycode.proxy`
-- `graycode.storagePath`
-- `graycode.activeChannelId`
+Copy the whole portable program folder to move its settings and selected imported memories. To move old chats, checkpoints, or ordinary memory, also restore a backup of the local task data. To keep editing code, move the project directory too. Older binaries may not read a newer storage format; pair a program rollback with its matching data backup.
 
-This prevents proxy ports, local data locations, and the active channel from overwriting one another across devices.
+## Settings and authorization
 
-## Local data and storage path
+Settings contains channels, tools, execution policy, MCP, prompts, memory, remote access, developer tools, appearance, and updates. A model API key authorizes access to a provider. Account and Authorization controls the identities and workspace/tool permissions of Web or bot users. It does not mean the same thing as the provider key.
 
-Conversation history, checkpoints, persistent memory, and selected runtime data remain local. Change and migrate the data path under **Settings → General**; a window reload is normally required afterward.
-
-Create a filesystem-level backup before moving or cleaning data. Avoid moving the same directory while a synchronization service is actively writing it.
-
-## Settings import and export
-
-Use **Settings → General** or `GrayCode: Export Settings` / `GrayCode: Import Settings` from the Command Palette. Exports include channels, MCP servers, Skills, and VS Code settings, with options to skip existing entries or overwrite them.
-
-Settings exports do not include:
-
-- Conversation history
-- Checkpoints
-- Raw persistent-memory data
-- Workspace files
-
-Migrate the storage path or back these up separately.
-
-## Checkpoints
-
-Checkpoints restore workspace state around tool batches or important messages. Configure automatic phases, included tools, and exclusions, or create one manually from the input toolbar. Save or resolve unsaved editor content before restoration.
-
-Checkpoints are not a replacement for version control. Important code should still be committed and backed up remotely with Git.
-
-## Migration from older versions
-
-When upgrading, GrayCode attempts to migrate the old `globalStorage/settings/settings.json` into VS Code Settings and backs up the original as `settings.json.bak`. If settings look incorrect afterward, check whether workspace-level values override global values before importing a backup.
+[Getting Started](Getting-Started) · [FAQ](FAQ)

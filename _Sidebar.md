@@ -1,6 +1,6 @@
 **简体中文**
 
-- [文档首页](Home)
+- [首页](Home)
 - [快速开始](Getting-Started-zh-CN)
 - [功能概览](Features-zh-CN)
 - [模型与渠道](Models-and-Channels-zh-CN)
@@ -10,13 +10,10 @@
 - [设置、存储与同步](Settings-Storage-and-Sync-zh-CN)
 - [常见问题](FAQ-zh-CN)
 
----
-
 **English**
 
-- [Home](Home)
 - [Getting Started](Getting-Started)
-- [Feature Overview](Features)
+- [Features](Features)
 - [Models and Channels](Models-and-Channels)
 - [Tools and Workflows](Tools-and-Workflows)
 - [Context and Prompts](Context-and-Prompts)
@@ -24,7 +21,4 @@
 - [Settings, Storage, and Sync](Settings-Storage-and-Sync)
 - [FAQ](FAQ)
 
----
-
-- [Changelog](https://github.com/Komeiji-Shiki/Gray-Code/blob/main/CHANGELOG.md)
-- [Contributing](https://github.com/Komeiji-Shiki/Gray-Code/blob/main/CONTRIBUTING.md)
+[1.x VS Code 扩展 / Legacy extension](VS-Code-1.x-Legacy) · [Release](https://github.com/Komeiji-Shiki/Gray-Code/releases)
