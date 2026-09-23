@@ -21,4 +21,6 @@
 - [Settings, Storage, and Sync](Settings-Storage-and-Sync)
 - [FAQ](FAQ)
 
-[1.x VS Code 扩展 / Legacy extension](VS-Code-1.x-Legacy) · [Release](https://github.com/Komeiji-Shiki/Gray-Code/releases)
+---
+
+[1.x VS Code 扩展历史说明](VS-Code-1.x-Legacy) · [Releases 下载](https://github.com/Komeiji-Shiki/Gray-Code/releases)

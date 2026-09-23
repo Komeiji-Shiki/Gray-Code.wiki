@@ -1,30 +1,44 @@
-# Getting Started: Windows Desktop
+# Getting Started (Windows Desktop)
 
 [简体中文](Getting-Started-zh-CN) · [Home](Home)
 
-## Install
+---
 
-Download GrayCode 2.0.0-pre.3 from [Releases](https://github.com/Komeiji-Shiki/Gray-Code/releases/tag/v2.0.0-pre.3). For Windows x64, run GrayCode-win-x64-Setup.exe or extract the entire portable ZIP and launch GrayCode.exe inside GrayCode-win32-x64. Keep the portable directory intact. The release includes SHA256SUMS.txt for checking downloads.
+## 1. Download and Installation
 
-The desktop application does not require VS Code. Linux and macOS desktop packages have not been released and verified. For the older extension, see the [1.x legacy page](VS-Code-1.x-Legacy).
+Download the latest release from [GitHub Releases](https://github.com/Komeiji-Shiki/Gray-Code/releases):
+- **Installer edition**: Run `GrayCode-win-x64-Setup.exe`. It creates desktop shortcuts and supports automatic updates.
+- **Portable edition**: Extract the ZIP package and run `GrayCode.exe`. It can be run from any folder or USB drive.
 
-## Connect a model
+> Note: GrayCode 2.0 is a standalone desktop application and does not require VS Code.
 
-1. Open Settings at the bottom of the left sidebar and create a channel.
-2. Choose Gemini, OpenAI Compatible, OpenAI Responses, or Anthropic according to the API you actually use.
-3. Enter the provider's URL, API key, and model ID; save your settings.
-4. On the chat screen, select a channel, model, and prompt preset below the input, then send a message.
+---
 
-The model API key is a provider credential. It is separate from Account and Authorization, which controls Web and bot users. [Models and Channels](Models-and-Channels) explains provider options and troubleshooting.
+## 2. Configure Your First Model Provider
 
-## Conversations and projects
+1. Open **Settings** at the bottom-left and select **Channels**.
+2. Click **Add Channel** and select your API type:
+   - **OpenAI Compatible**: For DeepSeek, SiliconFlow, OneAPI, Ollama, and other OpenAI-compatible endpoints.
+   - **OpenAI Responses**: For official OpenAI Responses endpoints.
+   - **Anthropic**: For Claude official APIs and proxies.
+   - **Gemini**: For Google Gemini APIs.
+3. Fill in your Base URL, API Key, and Model ID (e.g., `deepseek-chat`, `claude-3-7-sonnet`).
+4. Save the channel, return to the chat view, and select your configured channel and model below the input box.
 
-The top-left menu switches between Chat, Code, and Character. Switching modes keeps the current conversation; New Conversation creates a new one. A new ordinary chat gets its own workspace rather than inheriting the last Code project's directory.
+---
 
-To edit an existing project, switch to Code, select or add its folder in the workspace selector, and create a conversation under that project. The workbench offers files, editor, terminal, Git, diff, and browser panels. Project and file menus include Windows File Explorer actions. You can drag sidebar items to change their display order without changing project membership.
+## 3. Run Your First Coding Task
 
-Attach relevant files or images to a message when needed. Review file changes in the diff panel before accepting them.
+1. Open or select a local workspace directory in the top/left workspace selector.
+2. Ensure the prompt preset is set to **Code**.
+3. Type your request, for example:
+   > Read the project structure, explain the main components, and suggest improvements.
+4. The assistant will search and read relevant files. When proposing code edits, it displays native diff cards for your review before applying changes.
 
-## Updates and moving computers
+---
 
-The installed edition offers update controls in Settings. Offline updates need the matching package and update manifest. For a portable update, save your work, fully exit the app, replace program files, and keep portable-data. Moving local conversations or project sources to another computer requires separate backups; see [Settings, Storage, and Sync](Settings-Storage-and-Sync).
+## 4. Workbench Layout
+
+- **Sidebar**: Manage conversations, project tasks, branch histories, and drafts.
+- **Workbench**: Access file navigation, diff inspection, terminals, Git tools, built-in browser, and computer automation.
+- **Modes**: Switch between **Chat**, **Code**, and **Character** workflows from the top-left menu.

@@ -1,27 +1,33 @@
-# FAQ
+# Frequently Asked Questions (FAQ)
 
 [简体中文](FAQ-zh-CN) · [Home](Home)
 
-## Does the 2.0 desktop edition require VS Code?
+---
 
-No. Windows x64 users can run the Setup installer or extract the entire portable ZIP and start GrayCode.exe. The older extension has a separate [legacy page](VS-Code-1.x-Legacy).
+### Q1: Does GrayCode 2.0 require VS Code?
+**No**. GrayCode 2.0 is a fully standalone desktop application with its own file navigation, diff inspection, editor, and terminals. Installers and portable packages work out of the box.
 
-## What moves with a portable USB drive?
+---
 
-Configuration and its key in portable-data move with the program. Imported memory libraries explicitly placed under memory-storage synchronize as well. Ordinary chat history, ordinary memory, project source files, checkpoints, and account authorization need separate migration. See [Storage](Settings-Storage-and-Sync).
+### Q2: What is the difference between the Portable and Installer editions?
+- **Portable Edition**: Self-contained with configuration stored in `portable-data`, ideal for USB drives and portable setups.
+- **Installer Edition**: Installs to `%LOCALAPPDATA%`, creates start menu shortcuts, and supports in-app automatic updates.
 
-## Why did an ordinary chat use a Code project?
+---
 
-New ordinary chats in 2.0.0-pre.3 create dedicated workspaces. Existing conversations retain their original workspace. To edit a particular project, choose it in Code mode.
+### Q3: How do I switch between regular chat and project coding?
+- Use **Chat Mode** for general inquiries, where GrayCode uses a lightweight isolated environment.
+- Use **Code Mode** for project engineering, selecting your target repository in the workspace selector.
 
-## How can I open a file or workspace in File Explorer?
+---
 
-On desktop, use the file tree's menu to reveal a file; folder, project, and linked workspace menus provide folder-opening actions. The Web version accesses files on the host computer, not the browser user's local File Explorer.
+### Q4: How do I open files or projects in Windows File Explorer?
+Right-click any file or directory in the file explorer and choose **"Reveal in File Explorer"**.
 
-## Is a model API key the same as Account and Authorization?
+---
 
-No. The API key connects to a model provider. Account and Authorization controls identity, tool access, and workspace permissions for Web and bot users.
-
-## Where should I start when something fails?
-
-For a model request, check the endpoint, key, model ID, network, and quota. For tools, also inspect tool toggles, preset policy, and approvals. For an update, verify the package and manifest match and the app has fully exited. Report reproducible steps and errors in [Issues](https://github.com/Komeiji-Shiki/Gray-Code/issues) without including credentials.
+### Q5: What should I check when encountering model errors?
+1. Check your network and proxy settings.
+2. Verify that your API Key is valid and has sufficient quota.
+3. Ensure the configured Model ID matches your provider's specification.
+4. Open the **Diagnostics** panel to view detailed request payloads and error responses.

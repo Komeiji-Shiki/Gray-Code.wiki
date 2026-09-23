@@ -2,25 +2,38 @@
 
 [简体中文](Models-and-Channels-zh-CN) · [Home](Home)
 
-Settings → Channels stores each model connection: API type, endpoint, key, model list, streaming, retry, and context options. Choose the active channel and model below the chat input.
+Configure model providers under **Settings → Channels**. Each channel maintains its protocol, base URL, API key, model list, reasoning settings, and multimodal options.
 
-| Type | Intended API |
-| --- | --- |
-| Gemini | Google Gemini API and compatible services |
-| OpenAI Compatible | Chat Completions compatible providers, gateways, and local servers |
-| OpenAI Responses | Responses style endpoints |
-| Anthropic | Claude API |
+---
 
-Use the endpoint and model ID documented by your actual provider or gateway. Enter API keys only in channel settings, never in project files, public issues, or messages to the model. Portable settings include provider configuration and a companion decryption key, so protect a portable drive that contains them.
+## 1. Supported Protocols
 
-## Tool calls and parameters
+| Protocol | Typical Providers & Scenarios | Highlights |
+| --- | --- | --- |
+| **OpenAI Compatible** | DeepSeek, SiliconFlow, OneAPI, Ollama, etc. | Standard `tool_calls`, compatible multimodal inputs |
+| **OpenAI Responses** | OpenAI official latest endpoints | Latest input block structures and streaming |
+| **Anthropic** | Claude 3.5 / 3.7 series | Native content blocks, thinking budget, cache optimization |
+| **Gemini** | Google Gemini 1.5 / 2.0 / Flash | Native multimodal parts and function calling |
 
-Prefer the provider's native tool-calling format. If a compatible gateway does not support it correctly, inspect the channel's XML or JSON tool mode. A tool also depends on Settings → Tools, the prompt preset, and execution or approval policies.
+---
 
-Sampling, output limits, reasoning settings, headers, and custom request fields depend on the selected provider and model. Local token counting is an estimate; remote counting can send another request. Actual charges are determined by the provider. Image, PDF, and screenshot handling depends on model and endpoint support.
+## 2. Key Settings
 
-## Troubleshooting
+- **Base URL & API Key**: Fill in endpoint details provided by your service provider.
+- **Reasoning / Thinking**: Enable reasoning support and configure thinking token budgets for models like DeepSeek-R1 or Claude 3.7 Sonnet.
+- **Multimodal (Vision)**: Enable to allow sending screenshots, images, and PDFs.
+- **DeepSeek Vision Preprocessing**: Dedicated PDF rasterization, GIF frame extraction, and image resizing for DeepSeek vision models.
 
-Check the URL, key, model ID, network, and quota first. If text works but tools fail, inspect the tool-call format. If failures appear only with long history or attachments, check context limits, formats, and summarization. Run details display errors.
+---
 
-[Context and Prompts](Context-and-Prompts) · [FAQ](FAQ)
+## 3. Prompt Caching Optimization
+
+GrayCode maintains deterministic prefix ordering across system instructions, tool declarations, and historical messages. When using providers that support prompt caching (such as Anthropic Claude or DeepSeek), this maximizes cache hit rates, significantly reducing latency and cost.
+
+---
+
+## 4. Troubleshooting
+
+1. **401/403 Errors**: Verify your API key, endpoint base URL, and account quota.
+2. **Model cannot see images**: Ensure the Multimodal toggle is enabled in the channel settings and the selected model supports vision.
+3. **Tool calling errors**: If a third-party gateway does not fully adhere to the standard function calling format, try switching the channel's tool mode.

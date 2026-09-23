@@ -2,21 +2,34 @@
 
 [简体中文](Tools-and-Workflows-zh-CN) · [Home](Home)
 
-## Projects and file review
+GrayCode provides a comprehensive engineering toolchain covering file operations, diff inspection, terminal execution, Git worktrees, browser automation, and computer control.
 
-In Code mode, choose the project directory before creating a project conversation. The workbench's Files panel can browse, create, rename, move, and remove files in that workspace. Menus for a project or file can open its folder or reveal the file in Windows File Explorer. A Web session works on the server computer; its browser cannot open the viewer's local File Explorer.
+---
 
-The assistant can read, search, and change files; use terminal commands, language services, Git, debugging, browser, and computer tools. File writes can be reviewed in the diff panel. Settings and authorization determine which actions require approval. Review the actual diff and test results before accepting broad changes.
+## 1. Code Search and Safe Editing
 
-## A practical workflow
+- **Precise Search**: `search_in_files` (global text/regex search) and `read_file` (ranged reading) work alongside LSP services (definitions, references) to locate code accurately.
+- **Diff Review**: Code modifications produce visual diff cards highlighting additions and deletions, requiring user confirmation before writing to disk.
+- **Batch Editing**: Plan and modify multiple independent files safely in a single turn.
 
-1. Understand a project: have the assistant search entry points and explain the relevant call path with evidence.
-2. Implement: use a Design or Plan preset for constraints, then Code for edits and focused checks.
-3. Review: inspect the diff, Git state, and run record, and ask for corrections where needed.
-4. Continue longer work: use TODOs, checkpoints, and background tasks. Back up project sources with Git or another method.
+---
 
-The built-in browser can keep its page session. Windows computer tools can observe and operate desktop applications. Actual authorization still applies to account actions and external messages. MCP, Skills, Sub-Agents, and ACP expand available tools; see [Extensions and Memory](Extensions-and-Memory).
+## 2. Integrated Terminal & Shell Support
 
-## A missing tool or file
+- **Command Execution**: The assistant runs builds, tests, package managers, and scripts via `execute_command`.
+- **Approval Policies**: Dangerous operations such as file deletions or system changes trigger confirmation cards.
+- **Multiple Shells**: Native support for PowerShell, CMD, Git Bash, and WSL on Windows.
 
-Check the active workspace, model channel, prompt preset, tool toggle, and approval policy. File tools are bounded by the authorized workspace. To edit an existing project from an ordinary chat, switch to Code and select that project.
+---
+
+## 3. Git Worktrees for Parallel Workflows
+
+- **Isolated Branch Environments**: Use Git Worktrees to create separate physical checkouts.
+- **Concurrent Task Execution**: Work on multiple tasks or bug fixes simultaneously without branch-switching conflicts.
+
+---
+
+## 4. Browser & Computer Automation
+
+- **Built-in Browser (Browser Use)**: Browse documentation, scrape data, fill forms, or preview web applications using coordinate clicks or DOM references.
+- **Windows Computer Control (Computer Use)**: Observe and interact with desktop applications via screen capture and Windows UI Automation, with automatic pause on manual user takeover.

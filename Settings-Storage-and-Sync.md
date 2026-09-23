@@ -1,23 +1,28 @@
-# Settings, Storage, and Sync
+# Settings, Storage, and Data Sync
 
 [简体中文](Settings-Storage-and-Sync-zh-CN) · [Home](Home)
 
-## Where data lives
+GrayCode operates on a **Local-First** architecture. All configurations, conversation records, and memories are stored locally on your machine.
 
-On Windows, default task data is in %APPDATA%\GrayCode\platform-data. It includes conversation history, workspace bindings, runs, checkpoints, and ordinary memory. Project source files remain in their own directories. The --data option selects a separate task-data directory for development or controlled migration. A full backup needs the relevant task data and project directories.
+---
 
-The installed edition uses local task data. The portable edition adds portable-data beside the program. Its settings.enc and profile.key together carry encrypted configuration, including channels, prompts, MCP, user Skills, and appearance. Keep both files together. Possession of both the encrypted settings and the key may allow decryption, so protect the portable drive.
+## 1. Data Storage Architecture
 
-Imported memory libraries explicitly placed in portable-data/memory-storage can travel with it. Ordinary memory, chats, checkpoints, source projects, and bot account authorization remain local. An archive containing original library files without the memory body is not a complete portable library.
+- **Application Data**: Located at `%APPDATA%\GrayCode\platform-data` by default, managing SQLite databases, conversation history, workspace bindings, and memory. Source code remains in your local project directories.
+- **Custom Data Directory**: Pass `--data <path>` to specify a dedicated data directory for multi-instance or isolated testing.
+- **Portable Edition (`portable-data`)**: Portable packages store encrypted channel settings, prompts, MCP configurations, and themes inside `portable-data`, ready to run from USB drives.
 
-## Updates and migration
+---
 
-Use the installed edition's update controls. Offline updates need the matching full package and manifest. For portable updates, save work, fully exit GrayCode, replace program files, and preserve portable-data. Public release ZIPs should contain application files rather than personal settings.
+## 2. Backup and Restore
 
-Copy the whole portable program folder to move its settings and selected imported memories. To move old chats, checkpoints, or ordinary memory, also restore a backup of the local task data. To keep editing code, move the project directory too. Older binaries may not read a newer storage format; pair a program rollback with its matching data backup.
+Under **Settings → General → Application Data Backup**:
+- **Create Backup**: Export a complete archive containing chat histories, memories, character presets, channel configs, and local skills.
+- **Restore Backup**: Import an existing backup archive on a new device with automated integrity checks.
 
-## Settings and authorization
+---
 
-Settings contains channels, tools, execution policy, MCP, prompts, memory, remote access, developer tools, appearance, and updates. A model API key authorizes access to a provider. Account and Authorization controls the identities and workspace/tool permissions of Web or bot users. It does not mean the same thing as the provider key.
+## 3. Settings Draft Management
 
-[Getting Started](Getting-Started) · [FAQ](FAQ)
+- **Unified Draft Lifecycle**: Edits across different settings categories (e.g., Channels, Prompts, Sub-Agents) are staged in memory drafts without being discarded when switching tabs.
+- **Save All**: Review your modifications and apply everything in a single click.

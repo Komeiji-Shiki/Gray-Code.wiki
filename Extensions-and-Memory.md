@@ -2,14 +2,32 @@
 
 [简体中文](Extensions-and-Memory-zh-CN) · [Home](Home)
 
-## External capabilities
+GrayCode features an extensible ecosystem of plugins and agents, paired with a local-first dual memory architecture.
 
-Configure MCP servers in Settings to use tools supplied by trusted local commands or network services. Skills are instructions loaded when needed, so they need not be repeated in every prompt. Sub-Agents have their own prompts and tool limits and suit independent tasks; background results return to the main conversation. Development settings also allow ACP coding agents. Saving an agent profile does not start that external program.
+---
 
-## Memory and imported libraries
+## 1. Extensibility & Agents
 
-Long-term memory can retain conventions and knowledge in global or workspace scopes. Imported libraries preserve their sources and original files. Review imported content and control recall in the library view. Unreviewed imports do not enable automatic recall by default.
+- **MCP (Model Context Protocol)**: Connect local `stdio` or remote `HTTP/SSE` MCP servers under **Settings → MCP** to introduce custom tools.
+- **Skills System**: Load global or project-specific skills (`.graycode/skills`) on demand.
+- **Sub-Agent Collaboration**: Dispatch concurrent foreground or background worker sub-tasks with isolated context and automatic result reporting.
+- **ACP External Agents**: Integrate external coding agents (e.g., Kimi Code, Claude Code) under **Settings → Development → External Coding Agents** with fine-grained permission control.
 
-For the portable edition, only imported memory libraries explicitly placed in portable-data/memory-storage synchronize between machines. At startup GrayCode merges the library with local records; changes, deletions, and recall settings are written back to the portable copy. Ordinary local memory, chats, project files, and bot authorization do not move merely because the program folder is copied.
+---
 
-[Settings, Storage, and Sync](Settings-Storage-and-Sync) explains backup and migration boundaries. Avoid storing API keys, tokens, or other credentials as memories.
+## 2. Dual Memory Architecture
+
+### Long-Term Fact Memory
+- **Scoped Isolation**: Separate scopes for global preferences, project conventions, and character personas.
+- **Semantic Recall**: Hybrid keyword and vector retrieval automatically recalls relevant facts during conversation.
+- **Precise Revisions**: Supports fine-grained field-level updates and revision history.
+
+### Workspace Working Memory
+- **Engineering Conventions**: Models inspect repository architecture conventions using `memory_wake` and record decisions with `memory_note`.
+- **Binary Tree Summarization**: Merges adjacent memory records into hierarchical summaries to prevent unbounded context growth.
+
+---
+
+## 3. Imported Memory Libraries
+
+Import external knowledge graphs (e.g., LifeBook or Graphiti) into dedicated libraries, review them, and enable automatic recall for relevant conversations.
