@@ -22,7 +22,7 @@ Download the latest release from [GitHub Releases](https://github.com/Komeiji-Sh
    - **OpenAI Responses**: For official OpenAI Responses endpoints.
    - **Anthropic**: For Claude official APIs and proxies.
    - **Gemini**: For Google Gemini APIs.
-3. Fill in your Base URL, API Key, and Model ID (e.g., `deepseek-chat`, `claude-3-7-sonnet`).
+3. Fill in your Base URL, API Key, and Model ID (as specified in your provider's documentation).
 4. Save the channel, return to the chat view, and select your configured channel and model below the input box.
 
 ---

@@ -22,7 +22,7 @@
    - **OpenAI Responses**：适配 OpenAI 官方 Responses 接口。
    - **Anthropic**：适配 Claude 官方接口或中转。
    - **Gemini**：适配 Google Gemini 官方接口。
-3. 填入你的 API 地址（Base URL）、API Key 与模型名称（如 `deepseek-chat`、`claude-3-7-sonnet` 等）。
+3. 填入你的 API 地址（Base URL）、API Key 与模型名称（根据服务商实际提供的模型 ID 填写）。
 4. 保存渠道配置后，回到聊天界面。在输入框下方选择刚刚添加的渠道与模型，即可开始发送消息。
 
 ---

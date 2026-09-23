@@ -12,15 +12,15 @@
 | --- | --- | --- |
 | **OpenAI Compatible** | DeepSeek、SiliconFlow、OneAPI、Ollama 等 | 标准 `tool_calls` 工具调用、兼容多模态传递 |
 | **OpenAI Responses** | OpenAI 官方最新端点 | 官方最新输入块结构与多模态流式响应 |
-| **Anthropic** | Claude 3.5 / 3.7 全系列 | 原生 Content Blocks、Thinking 思考模式、缓存优化 |
-| **Gemini** | Google Gemini 1.5 / 2.0 / Flash | 原生多模态部件与 Function Calling |
+| **Anthropic** | Claude 系列模型 | 原生 Content Blocks、Thinking 思考模式、缓存优化 |
+| **Gemini** | Google Gemini 系列多模态模型 | 原生多模态部件与 Function Calling |
 
 ---
 
 ## 2. 关键参数设置
 
 - **API 地址与密钥**：根据服务商文档填写完整的 Base URL 和密钥。
-- **思考模式（Reasoning / Thinking）**：针对 DeepSeek-R1、Claude 3.7 Sonnet 等推理模型开启思考支持，并可自定义思考 Token 预算。
+- **思考模式（Reasoning / Thinking）**：针对各类具备深度思考能力的推理模型开启思考支持，并可自定义思考 Token 预算。
 - **多模态（Vision）**：开启后允许模型读取图片、截图与 PDF。
 - **DeepSeek Vision 预处理**：针对 DeepSeek 视觉模型提供 PDF 逐页高精度栅格化、GIF 拆帧与图像尺寸自适应。
 

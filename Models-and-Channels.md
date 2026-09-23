@@ -12,15 +12,15 @@ Configure model providers under **Settings → Channels**. Each channel maintain
 | --- | --- | --- |
 | **OpenAI Compatible** | DeepSeek, SiliconFlow, OneAPI, Ollama, etc. | Standard `tool_calls`, compatible multimodal inputs |
 | **OpenAI Responses** | OpenAI official latest endpoints | Latest input block structures and streaming |
-| **Anthropic** | Claude 3.5 / 3.7 series | Native content blocks, thinking budget, cache optimization |
-| **Gemini** | Google Gemini 1.5 / 2.0 / Flash | Native multimodal parts and function calling |
+| **Anthropic** | Claude series | Native content blocks, thinking budget, cache optimization |
+| **Gemini** | Google Gemini multimodal series | Native multimodal parts and function calling |
 
 ---
 
 ## 2. Key Settings
 
 - **Base URL & API Key**: Fill in endpoint details provided by your service provider.
-- **Reasoning / Thinking**: Enable reasoning support and configure thinking token budgets for models like DeepSeek-R1 or Claude 3.7 Sonnet.
+- **Reasoning / Thinking**: Enable reasoning support and configure thinking token budgets for models with extended thinking capabilities.
 - **Multimodal (Vision)**: Enable to allow sending screenshots, images, and PDFs.
 - **DeepSeek Vision Preprocessing**: Dedicated PDF rasterization, GIF frame extraction, and image resizing for DeepSeek vision models.
 
